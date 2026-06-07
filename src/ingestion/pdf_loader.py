@@ -34,7 +34,8 @@ class PDFLoader:
                     page_content=page_text,
                     metadata={
                         "source": self.pdf_path.name,
-                        "page": page_number + 1
+                        "page": page_number + 1,
+                        "document_id": self.pdf_path.stem
                     }
                 )
 
