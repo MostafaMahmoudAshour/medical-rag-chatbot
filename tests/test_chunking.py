@@ -11,7 +11,7 @@ def main():
         doc.page_content = TextCleaner.clean(doc.page_content)
 
     chunker = DocumentChunker()
-    chunks = chunker.chunk_document(documents)
+    chunks = chunker.chunk_documents(documents)
 
     print(f"Pages: {len(documents)}")
     print(f"Chunks: {len(chunks)}")

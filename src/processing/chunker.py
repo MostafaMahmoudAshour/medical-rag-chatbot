@@ -2,11 +2,11 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from src.ingestion.schemas import Document
 
 class DocumentChunker:
-    def __init__(self, chunk_size: int = 1000, chunk_overlap: int = 250):
-        self.splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(encoding_name="gpt2", chunk_size= chunk_size, chunk_overlap=chunk_overlap)
+    def __init__(self, chunk_size: int = 800, chunk_overlap: int = 150):
+        self.splitter = RecursiveCharacterTextSplitter(chunk_size= chunk_size, chunk_overlap=chunk_overlap)
 
 
-    def chunk_document(self, documents: list[Document]) -> list[Document]:
+    def chunk_documents(self, documents: list[Document]) -> list[Document]:
         chunked_documents = []
 
         for document in documents:
