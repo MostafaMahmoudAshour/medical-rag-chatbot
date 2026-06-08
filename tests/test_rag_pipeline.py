@@ -1,3 +1,6 @@
+from src.ingestion.pdf_loader import PDFLoader
+from src.processing.cleaner import TextCleaner
+from src.processing.chunker import DocumentChunker
 from src.embeddings.embedding_service import EmbeddingService
 from src.vectorstore.qdrant_service import QdrantService
 from src.retrieval.retriever import Retriever
@@ -8,6 +11,24 @@ def main():
 
     embedding_service = EmbeddingService()
     qdrant_service = QdrantService()
+    qdrant_service.create_collection()
+
+    if qdrant_service.count_documents() == 0:
+        loader = PDFLoader("data/raw_pdfs/Medical_book.pdf")
+        documents = loader.load()
+
+        for doc in documents:
+            doc.page_content = TextCleaner.clean(doc.page_content)
+
+        chunker = DocumentChunker()
+        chunks = chunker.chunk_documents(documents)
+
+        embeddings = embedding_service.embed_texts(
+            [chunk.page_content for chunk in chunks]
+        )
+
+        qdrant_service.insert_documents(chunks, embeddings)
+
     retriever = Retriever(embedding_service=embedding_service, vector_store=qdrant_service)
     rag_pipeline = MedicalRagPipeline(retriever=retriever)
 

@@ -1,16 +1,15 @@
 class MedicalPromptBuilder:
 
     @staticmethod
-    def build( question: str, context: str):
+    def build( question: str, context: str, history: str):
 
         return f"""
             You are a medical assistant.
 
-            Answer ONLY using the provided context.
+            Use ONLY the provided medical context.
 
-            If the answer is not found in the context, say:
-
-            "I could not find the answer in the provided medical documents."
+            Conversation History:
+            {history}
 
             Context:
             {context}
