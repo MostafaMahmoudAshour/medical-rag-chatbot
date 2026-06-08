@@ -39,3 +39,11 @@ class QdrantService:
         )
 
         return results.points
+    
+    def count_documents(self):
+        count = self.client.count(
+            collection_name=self.collection_name,
+            exact=True
+        )
+
+        return count.count

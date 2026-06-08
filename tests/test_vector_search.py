@@ -57,7 +57,8 @@ def main():
         print(
             result.payload["text"][:500]
         )
-
+    
+    print(f"Stored vectors: {qdrant.count_documents()}")
 
 if __name__ == "__main__":
     main()
