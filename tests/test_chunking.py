@@ -1,6 +1,6 @@
 from src.ingestion.pdf_loader import PDFLoader
-from src.processing.cleaner import TextCleaner
-from src.processing.chunker import DocumentChunker
+from src.preprocessing.cleaner import TextCleaner
+from src.preprocessing.chunker import DocumentChunker
 
 def main():
     loader = PDFLoader("data/raw_pdfs/Medical_book.pdf")

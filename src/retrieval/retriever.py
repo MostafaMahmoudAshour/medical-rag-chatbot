@@ -19,6 +19,11 @@ class Retriever:
         contexts = []
 
         for result in results:
-            contexts.append(result.payload["text"])
+            source = result.payload.get("source", "unknown source")
+            page = result.payload.get("page", "unknown page")
+            text = result.payload.get("text", "")
+            contexts.append(
+                f"Source: {source} | Page: {page}\n{text}"
+            )
 
         return "\n\n".join(contexts)

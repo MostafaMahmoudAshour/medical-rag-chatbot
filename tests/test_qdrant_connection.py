@@ -1,0 +1,10 @@
+# tests/test_qdrant_connection.py
+
+from qdrant_client import QdrantClient
+
+client = QdrantClient(
+    host="localhost",
+    port=6333
+)
+
+print(client.get_collections())
